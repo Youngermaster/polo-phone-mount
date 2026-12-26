@@ -12,6 +12,8 @@ It uses two 55 mm suction cups (Homecenter 114333, metal hook removed) and holds
 wide, in landscape. A 26 mm ball lets it aim at the road; the rear camera films the road and the front
 camera films the cabin.
 
+Also on [Printables](https://www.printables.com/model/1979243).
+
 | Folder | What is in it |
 | --- | --- |
 | [`stl/`](stl/) | Print files, already in position |
