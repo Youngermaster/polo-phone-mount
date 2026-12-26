@@ -1,0 +1,23 @@
+partdown 3
+part "Suction cup 55 mm" {
+  bought
+  designation "Homecenter 114333, Fixser FX-20552, metal hook removed"
+  material "PVC soft" (density: 1250 kg/m3)
+  color "#cfe3ea"
+  // rough: read off the shop's photos (cup = 55 mm). Measure the knob of the real cup.
+  param cup_d = 55 mm in 40..70 mm "Cup diameter"
+  param knob_d = 14.6 mm in 8..20 mm "Knob diameter"
+  param knob_h = 10.5 mm in 6..16 mm "Knob height above its ring"
+  param eye_d = 6 mm in 3..9 mm "Hole through the knob"
+  param eye_z = 5.2 mm in 3..10 mm "Middle of that hole above the ring"
+  param ring_z = 10.5 mm in 5..20 mm "Glass to the top of the ring, cup pressed on"
+  let r = cup_d / 2 + 1 mm
+
+  // The cup as it sits pressed on the glass
+  sketch half on xz { skirt = polygon([[0, 0], [r, 0], [r, 1.2 mm], [12 mm, ring_z - 2.5 mm], [8.2 mm, ring_z - 1.6 mm], [8.2 mm, ring_z], [knob_d / 2, ring_z], [knob_d / 2, ring_z + knob_h], [0, ring_z + knob_h]]) }
+  body = revolve(half, axis: y)
+  // The hole that held the metal hook
+  sketch eye_plan on xz { eye = circle(d: eye_d, center: [0, ring_z + eye_z]) }
+  eye = cut(eye_plan)
+  frame seat = place(origin: [0, 0, ring_z], z: [0, 0, 1], x: [1, 0, 0])
+}

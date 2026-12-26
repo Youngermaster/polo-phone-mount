@@ -1,0 +1,15 @@
+partdown 3
+part "Fit test for the cup" {
+  use base = part("base.part")
+  use cup = part("cup.part")
+  material "PETG"
+  color "#f07321"
+  made by print(walls: 4, infill: 40)
+  // One socket of the base, to try on the real cup before the long prints
+  sketch side_view on xz { block = rect(26 mm, base.bar_h, center: [0, base.bar_h / 2], corner: 2 mm) }
+  body = extrude(side_view, base.width, both: true)
+  knob = hole(body.bottom, at: [0, 0], d: cup.knob_d + 2 * base.play, depth: cup.knob_h + 1.5 mm)
+  sketch wedge_plan on xz { slot = rect(3.4 mm, 6 mm, center: [0, cup.eye_z + 1.6 mm]) }
+  wedge_slot = cut(wedge_plan)
+  frame print_bed = place(body.back, at: [0, 0])
+}

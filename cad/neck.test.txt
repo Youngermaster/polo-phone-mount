@@ -1,0 +1,51 @@
+{
+ "title": "Test neck",
+ "format": "5.159",
+ "target": 3,
+ "body": "neck",
+ "inputs": [
+  "(300 g + 100 g) * 4 * gravity",
+  "socket.floor_z + holder.grip_z",
+  "base.lean",
+  "abs(base.peg + 2 * base.peg_play - 14.4 mm) < 0.5 mm"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=db95l7c2166136261;axis=z;parts=2hyzw,1,0 68mby,1,1 7tmys,1,0 czyni,6,1 ebdw2,1,1 fjwku,1,0 fuf7y,2,1 gzcab,1,1 lbr0u,2,0 ojxsz,1,1 q7pe1,2,0 xv9kv,1,1;68mby:contact=-13,13,-13,13 -13,13,-13,13 -13,41,38.9,41;czyni:contact=-13,13,-11.1,10.5 -13,13,-4,4 -13,41,-12,-4;ebdw2:contact=-13,13,-13,13 -13,13,-13,13 -13,41,-13,41;fuf7y:contact=-13,13,-13,13 -13,13,-13,13 -13,41,-13,-3.5;gzcab:contact=-13,13,-13,13 -13,13,-13,13 -13,41,13.8,41;ojxsz:contact=-13,13,-13,13 -13,13,-13,13 -13,41,-13,41;xv9kv:contact=-13,13,-13,13 -13,13,-13,13 -13,41,26.5,41;ojxsz:material=PETG;(300 g + 100 g) * 4 * gravity @  @ (((300+100)*4*9806.65)/1000000)=15.69064;socket.floor_z + holder.grip_z @ socket.floor_z:mm1:20.5 holder.grip_z:mm1:19 @ socket.floor_z+holder.grip_z=39.5;base.lean @ base.lean:deg1:52 @ base.lean=52;abs(base.peg + 2 * base.peg_play - 14.4 mm) < 0.5 mm @ base.peg:mm1:14 base.peg_play:mm1:0.2 @ abs(base.peg+2*base.peg_play-14.4) < 0.5=true;ojxsz:layout=3870,0,0,-20.7,11.7,26,26,54;gzcab:layout=2190,0,0,-0.2,29.2,26,26,54;xv9kv:layout=1850,0,0,-1.5,38.9,26,26,54;68mby:layout=3920,0,0,14.4,61.7,26,26,54;#=10imluu",
+  "touches": "0=1;0:ojxsz=1;1=1;1:gzcab=1;1:xv9kv=0.53",
+  "strength": "formed=",
+  "answer": "source=db95l7c2166136261;axis=z;solid=1854434785;strength=4047932154;up=[0,-0.99,-0.139];asked=220334570;seconds=9",
+  "edges": "1y3pl2=x 0~0 -13~13 middle min:-13 max:13,y 11.2~11.2 -12.99~13 near max:13 min:-12.99,z 69.2~69.2 16.74~41 near max:41 max:41"
+ },
+ "partBox": [
+  [-13,-13,-13],
+  [12.99,12.99,41]
+ ],
+ "partUp": [0,-0.99,-0.139],
+ "down": [0,0.99,0.139],
+ "loadDuration": 0,
+ "temperature": "50 °C",
+ "clamps": [
+  {
+   "name": "Peg in base",
+   "faces": [
+    "peg flat [1,0,0] from [7,-5.5,-13] to [7,5.5,-1.5] 0t7z-lpm3-83-@n75h",
+    "peg flat [-1,0,0] from [-7,-5.5,-13] to [-7,5.5,-1.5] 0t7z-lpm3-83-@balg",
+    "peg flat [0,1,0] from [-5.5,7,-13] to [5.5,7,-1.5] 0t7z-lpm3-90-@s18q",
+    "peg flat [0,-1,0] from [-5.5,-7,-13] to [5.5,-7,-1.5] 0t7z-lpm3-90-@l7o2",
+    "peg flat [0,0,-1] from [-7,-7,-13] to [7,7,-13] 0t7z-lpm3-99-@pshx"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pothole",
+   "faces": [
+    "turned curved [0,0,0.08] from [-13,-13,17.05] to [12.99,12.99,41] 0t7z-bt4j-289-693f-@a1nv"
+   ],
+   "through": [0,"11.19 mm","69.2 mm"],
+   "force": [0,"15.5337336 N","2.18099896 N"],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Phone" {
+  bought
+  // rough: outside sizes of an iPhone 15; the camera bump is only a stand-in
+  param phone_w = 71.6 mm in 60..84 mm "Width"
+  param phone_l = 147.6 mm in 125..170 mm "Length"
+  param phone_t = 7.8 mm in 5..13 mm "Thickness"
+  mass 171 g
+  color "#2b3a4a"
+  sketch plan on xy(0 mm - phone_t / 2) { outline = rect(phone_l, phone_w, corner: 10 mm) }
+  body = extrude(plan, phone_t)
+  soft = fillet(edges(body.top + body.bottom, body.sides), 1 mm)
+  // Camera bump, on the back
+  sketch bump_plan on body.bottom { bump = rect(33 mm, 33 mm, center: [-54 mm, 0 mm - 16.5 mm], corner: 8 mm) }
+  bump = extrude(bump_plan, 2 mm)
+  sketch lens_plan on bump.end { lenses = circle(d: 13 mm, center: [-61 mm, 0 mm - 9.5 mm]) + circle(d: 13 mm, center: [-47 mm, 0 mm - 23.5 mm]) }
+  lenses = extrude(lens_plan, 1.6 mm)
+  color body.top "#0c1016"
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

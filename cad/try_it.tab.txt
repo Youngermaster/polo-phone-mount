@@ -1,0 +1,330 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Aim the phone, then hit a pothole with the nut tight or loose. The cups' hold is not simulated.",
+ "place": "street",
+ "design": {
+  "fixed": true
+ },
+ "floor": {
+  "z": "-1000 mm"
+ },
+ "joints": {
+  "tilt": {
+   "friction": "1 N·m"
+  },
+  "slide": {
+   "friction": "60 N"
+  }
+ },
+ "props": {
+  "screen": {
+   "at": [
+    0,
+    0,
+    "150 mm"
+   ],
+   "turn": [
+    "-30 deg",
+    0,
+    0
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "box": [
+      "1300 mm",
+      "760 mm",
+      "4 mm"
+     ],
+     "at": [
+      0,
+      "60 mm",
+      "4 mm"
+     ],
+     "finish": "glass",
+     "color": "#cfe0e4",
+     "opacity": 0.2,
+     "ghost": true
+    }
+   ]
+  },
+  "dash": {
+   "at": [
+    0,
+    "330 mm",
+    "-160 mm"
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "box": [
+      "1400 mm",
+      "520 mm",
+      "110 mm"
+     ],
+     "round": "40 mm",
+     "color": "#2c2f33",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      "1400 mm",
+      "120 mm",
+      "300 mm"
+     ],
+     "round": "40 mm",
+     "at": [
+      0,
+      "-190 mm",
+      "-120 mm"
+     ],
+     "color": "#34383d",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      "210 mm",
+      "12 mm",
+      "120 mm"
+     ],
+     "round": "5 mm",
+     "at": [
+      0,
+      "-252 mm",
+      "-60 mm"
+     ],
+     "color": "#10151b",
+     "finish": "gloss"
+    }
+   ]
+  },
+  "wheel": {
+   "at": [
+    "-380 mm",
+    "-60 mm",
+    "-190 mm"
+   ],
+   "turn": [
+    "65 deg",
+    0,
+    0
+   ],
+   "fixed": true,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "180 mm",
+       0,
+       0
+      ],
+      [
+       "127 mm",
+       "127 mm",
+       0
+      ],
+      [
+       0,
+       "180 mm",
+       0
+      ],
+      [
+       "-127 mm",
+       "127 mm",
+       0
+      ],
+      [
+       "-180 mm",
+       0,
+       0
+      ],
+      [
+       "-127 mm",
+       "-127 mm",
+       0
+      ],
+      [
+       0,
+       "-180 mm",
+       0
+      ],
+      [
+       "127 mm",
+       "-127 mm",
+       0
+      ],
+      [
+       "180 mm",
+       0,
+       0
+      ]
+     ],
+     "d": "28 mm",
+     "color": "#1d1f22"
+    },
+    {
+     "box": [
+      "330 mm",
+      "60 mm",
+      "20 mm"
+     ],
+     "round": "8 mm",
+     "color": "#26292d"
+    },
+    {
+     "cylinder": [
+      "110 mm",
+      "30 mm"
+     ],
+     "color": "#26292d"
+    }
+   ]
+  }
+ },
+ "grips": {
+  "phone": {
+   "kind": "edge",
+   "at": [
+    "72 mm",
+    0,
+    0
+   ],
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "22 deg",
+   "9 deg"
+  ],
+  "at": [
+   0,
+   "-20 mm",
+   "100 mm"
+  ],
+  "span": "560 mm"
+ },
+ "scenes": [
+  {
+   "title": "Aim it",
+   "duration": "5 s",
+   "expect": [
+    "joint of tilt under 2 deg"
+   ],
+   "inputs": [
+    "main.rake >= 20 deg",
+    "main.rake <= 40 deg"
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "drive": "tilt",
+     "to": "-6 deg",
+     "grip": "phone",
+     "button": "Aim it lower"
+    },
+    {
+     "t": "2.8 s",
+     "for": "1 s",
+     "drive": "tilt",
+     "to": "0 deg",
+     "grip": "phone",
+     "button": "Aim it higher"
+    }
+   ]
+  },
+  {
+   "title": "Hit a pothole",
+   "duration": "3 s",
+   "expect": [
+    "joint of tilt under 9 deg",
+    "joint of tilt over 7 deg"
+   ],
+   "inputs": [
+    "main.rake >= 20 deg"
+   ],
+   "sliders": [
+    {
+     "name": "Pothole",
+     "id": "jolt",
+     "range": [
+      1,
+      6
+     ],
+     "value": 4,
+     "step": 1,
+     "unit": "× gravity"
+    },
+    {
+     "name": "Nut tightness",
+     "id": "grip",
+     "range": [
+      "0.1 N·m",
+      "1.2 N·m"
+     ],
+     "value": "0.6 N·m",
+     "step": "0.1 N·m",
+     "shownAs": "torque (N·m)",
+     "on": "nut"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "0.15 s",
+     "push": [
+      "phone",
+      0,
+      0,
+      0
+     ],
+     "force": [
+      0,
+      0,
+      "-(phone.mass + 60 g) * jolt * gravity"
+     ],
+     "hand": false,
+     "button": "Hit it"
+    },
+    {
+     "t": "1.1 s",
+     "for": "0.08 s",
+     "push": [
+      "phone",
+      0,
+      0,
+      0
+     ],
+     "force": [
+      0,
+      0,
+      "(phone.mass + 60 g) * jolt * gravity / 2"
+     ],
+     "hand": false
+    }
+   ],
+   "joints": {
+    "tilt": {
+     "friction": "grip"
+    },
+    "slide": {
+     "friction": "60 N"
+    }
+   }
+  }
+ ]
+}

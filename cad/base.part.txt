@@ -1,0 +1,64 @@
+partdown 3
+part "Glass base" {
+  use cup = part("cup.part")
+  material "PETG"
+  color "#3b4046"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "ASA"
+  param spacing = 84 mm in 66..110 mm "Distance between the cups"
+  param width = 26 mm in 26..34 mm "Width"
+  param bar_h = 16 mm in 15..24 mm "Height of the bar"
+  param lean = 52 deg in 35..60 deg "Lean of the neck"
+  param play = 0.3 mm in 0.1..0.6 mm "Play round the knobs, each side"
+  param peg = 14 mm in 12..16 mm "Square peg of the neck"
+  param peg_play = 0.2 mm in 0.1..0.4 mm "Play round the peg, each side"
+  let dx = sin(lean)
+  let dz = cos(lean)
+  let face_x = -22 mm
+  let face_z = 27 mm
+  let h = 12.5 mm
+  let end = spacing / 2 + 12 mm
+  // Where the ramp meets the top of the bar
+  let run = (face_z + h * dx - bar_h) / dz
+  let toe = [face_x - h * dz - run * dx, bar_h]
+
+  // Side view: the bar, and the ramp that carries the neck
+  sketch side_view on xz {
+    bar = rect(2 * end, bar_h, center: [0, bar_h / 2], corner: [1.5 mm, 1.5 mm, 6 mm, 6 mm])
+    ramp = polygon([[-end + 6 mm, bar_h - 6 mm], [end - 22 mm, bar_h - 6 mm], [end - 22 mm, bar_h], [face_x + h * dz, face_z - h * dx], [face_x - h * dz, face_z + h * dx], toe], corner: [0, 0, 0, 2.5 mm, 2.5 mm, 6 mm])
+    all = bar + ramp
+  }
+  body = extrude(side_view, width, both: true)
+
+  // Sockets for the knobs of the two cups
+  knobs = hole(body.bottom, at: [[-spacing / 2, 0], [spacing / 2, 0]], d: cup.knob_d + 2 * play, depth: cup.knob_h + 1.5 mm)
+  // Slots for the wedges that pull each knob in; their floor carries the pull
+  sketch wedge_plan on xz { slots = repeat(rect(3.4 mm, 6 mm, center: [0, cup.eye_z + 1.6 mm]), at: [[-spacing / 2, 0], [spacing / 2, 0]]) }
+  wedge_slots = cut(wedge_plan)
+
+  // Square socket for the neck, with a cone at its mouth that centers it
+  frame neck_mouth = place(origin: [face_x, 0, face_z], z: [dx, 0, dz], x: [0, 1, 0])
+  sketch peg_plan on neck_mouth { socket = rect(peg + 2 * peg_play, peg + 2 * peg_play) }
+  peg_socket = cut(peg_plan, depth: 14 mm)
+  sketch cone_low on neck_mouth { rim = circle(d: 21 mm) }
+  frame cone_deep = place(origin: [face_x - 3 mm * dx, 0, face_z - 3 mm * dz], z: [dx, 0, dz], x: [0, 1, 0])
+  sketch cone_high on cone_deep { rim = circle(d: 15 mm) }
+  mouth_cone = cut(loft: [cone_low, cone_high])
+
+  // M3 x 20 across the neck: head recess in front, heat-set insert behind
+  let pin_x = face_x - 8 mm * dx
+  let pin_z = face_z - 8 mm * dz
+  neck_screw = hole(body.front, at: [pin_x, pin_z], d: 3.4 mm, counterbore_d: 6.4 mm, counterbore_depth: 3.5 mm)
+  neck_insert = hole(body.back, at: [-pin_x, pin_z], d: 4 mm, depth: 5.8 mm)
+  // Eye for the safety cord
+  sketch cord_plan on xz { cord = circle(d: 4.5 mm, center: [end - 28 mm, 8.5 mm]) }
+  cord_eye = cut(cord_plan)
+
+  frame cup_a = place(origin: [-spacing / 2, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame cup_b = place(origin: [spacing / 2, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame wedge_a = place(origin: [-spacing / 2, 0, cup.eye_z - 1.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame wedge_b = place(origin: [spacing / 2, 0, cup.eye_z - 1.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame glass = place(origin: [0, 0, -cup.ring_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seat = place(origin: [pin_x, 0 mm - width / 2 + 3.5 mm, pin_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(body.back, at: [0, 0])
+}

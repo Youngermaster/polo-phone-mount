@@ -1,0 +1,23 @@
+partdown 3
+part "Wedge" {
+  material "PETG"
+  color "#f07321"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA"
+  param thick = 3 mm in 2..4 mm "Thickness"
+  param low = 3.2 mm in 2..4 mm "Height at the thin end"
+  param high = 5.1 mm in 4..6 mm "Height at the thick end"
+  param long = 46 mm in 36..60 mm "Length of the taper"
+  // Side view: flat below, 3 degrees of taper on top, so that it holds by friction; the head is a pull and a cord eye
+  sketch side_view on yz {
+    taper = polygon([[-long / 2 + 3 mm, 0], [long / 2 + 3 mm, 0], [long / 2 + 3 mm, high], [-long / 2 + 3 mm, low]])
+    head = rect(9 mm, 11 mm, center: [long / 2 + 6 mm, 3.5 mm], corner: 3 mm)
+    eye = circle(d: 4 mm, center: [long / 2 + 6.5 mm, 4.2 mm])
+    all = taper + head - eye
+  }
+  body = extrude(side_view, thick, both: true)
+  // Round the top to follow the hole in the knob
+  soft = fillet(edges(body.side(taper.edge[2]), body.start + body.end), 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

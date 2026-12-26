@@ -1,0 +1,35 @@
+partdown 3
+part "Ball socket" {
+  use neck = part("neck.part")
+  material "PETG"
+  color "#3b4046"
+  made by print(walls: 5, infill: 50)
+  or made by print(walls: 5, infill: 50), material "ASA"
+  param thread_d = 38 mm in 36..42 mm "Thread, outside"
+  param pitch = 3 mm in 2.5..4 mm "Thread pitch"
+  param rim = 1.5 mm in 1..4 mm "Rim below the middle of the ball"
+  param floor_z = 20.5 mm in 19..26 mm "Middle of the ball to the holder"
+  param flange = 4.5 mm in 4..7 mm "Flange thickness"
+  param screw_step = 32 mm in 32..36 mm "Distance between the screws"
+  let rs = neck.ball_d / 2 + 0.1 mm
+
+  // Flange that screws to the holder. The middle of the ball is at 0, 0, 0
+  sketch flange_plan on xy(0 mm - floor_z) { outline = rect(43 mm, 43 mm, corner: 7 mm) }
+  plate = extrude(flange_plan, flange)
+  // Stub with the outside thread
+  sketch stub_plan on plate.top { rod = circle(d: thread_d) }
+  stub = extrude(stub_plan, floor_z - flange - rim)
+  stub_edge = chamfer(edges(stub.top, stub.sides), 1.2 mm)
+  // Coarse 45 degree flanks print clean without supports
+  turns = thread(stub.sides, pitch: pitch, depth: 1.2 mm, angle: 90 deg, length: 12 mm, from: stub.top)
+  // Half a sphere for the ball
+  sketch bowl_half on xz { half = path([0, 0 mm - rs], arc([rs, 0], center: [0, 0], way: ccw), line([rs, 1 mm]), line([0, 1 mm])) }
+  bowl = cut(bowl_half, axis: y)
+  // Four M3 x 8 into heat-set inserts in the holder
+  screws = hole(plate.top, at: grid(center: [0, 0], count: [2, 2], step: [screw_step, screw_step]), d: 3.4 mm)
+  frame screw_seats = axis(screws, at: plate.top)
+  frame holder = place(plate.bottom, at: [0, 0], x: [1, 0, 0])
+  frame tilt = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, -1])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

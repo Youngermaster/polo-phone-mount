@@ -1,0 +1,1 @@
+{"name": "Creality Ender-3 V3 KE", "bed": ["220 mm", "220 mm", "240 mm"]}

@@ -1,0 +1,10 @@
+partdown 3
+part "Windscreen, a piece" {
+  bought
+  // rough: flat stand-in; the real glass is curved and larger
+  material "Glass" (density: 2500 kg/m3)
+  color "#bcd3d9"
+  sketch plan on xy { outline = rect(220 mm, 190 mm, corner: 20 mm) }
+  pane = extrude(plan, 4 mm, down: true)
+  frame inside = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

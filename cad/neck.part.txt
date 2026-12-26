@@ -1,0 +1,30 @@
+partdown 3
+part "Ball neck" {
+  use base = part("base.part")
+  material "PETG"
+  color "#3b4046"
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "ASA"
+  param ball_d = 26 mm in 22..30 mm "Ball"
+  // why: a thinner neck failed the pothole test between its layers
+  param neck_d = 14 mm in 13..14.5 mm "Neck"
+  param reach = 28 mm in 26..40 mm "Boss to the middle of the ball"
+  let rb = ball_d / 2
+  let rn = neck_d / 2
+  let touch = sqrt(rb * rb - rn * rn)
+
+  // Square peg that goes into the base and keeps the neck from turning
+  sketch peg_plan on xy(-13 mm) { outline = rect(base.peg, base.peg, corner: 1.5 mm) }
+  peg = extrude(peg_plan, 13 mm)
+  // Cone that centers it, neck and ball in one turned shape
+  sketch half on xz {
+    outline = path([0, -3 mm], line([7.4 mm, -3 mm]), line([10.4 mm, 0]), line([10.4 mm, 0.8 mm]), arc([8.8 mm, 4.5 mm], radius: 6 mm, way: cw), line([rn, reach - touch]), arc([0, reach + rb], center: [0, reach], way: ccw))
+  }
+  turned = revolve(half, axis: y)
+  cross_hole = hole(peg.side(left), at: [0, 0 mm - 8 mm], d: 3.4 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame ball_middle = place(origin: [0, 0, reach], z: [0, 0, 1], x: [1, 0, 0])
+  // Axis across the car, for the tilt
+  frame tilt = place(origin: [0, 0, reach], z: [1, 0, 0], x: [0, 0, 1])
+  frame print_bed = place(peg.start, at: [0, 0])
+}

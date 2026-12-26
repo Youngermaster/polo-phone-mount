@@ -1,0 +1,40 @@
+partdown 3
+part "Holder" {
+  use socket = part("socket.part")
+  material "PETG"
+  color "#3b4046"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "ASA"
+  param width = 40 mm in 36..50 mm "Width along the phone"
+  param tooth = 1.6 mm in 1.4..2 mm "Step of the teeth"
+  param grip_z = 19 mm in 17..24 mm "Back of the holder to the middle of the phone"
+  let wall_x = -42 mm
+  // why: the ball sits high on the holder, so that the top jaw clears the bar under a flat windscreen
+  let ball_x = -18 mm
+  let last = 50 mm
+
+  // Side view: plate with teeth, fixed jaw on the left, eye for the safety cord on the back
+  sketch side_view on xz {
+    plate = rect(last - wall_x + 6 mm, 5 mm, center: [(last + wall_x - 6 mm) / 2, 2.5 mm], corner: [1 mm, 1 mm, 1 mm, 1 mm])
+    jaw = rect(6 mm, grip_z + 8 mm, center: [wall_x - 3 mm, (grip_z + 8 mm) / 2], corner: [0, 0, 1.2 mm, 2.5 mm])
+    corner_web = polygon([[wall_x - 1 mm, 4 mm], [wall_x + 5 mm, 4 mm], [wall_x - 1 mm, 10 mm]])
+    eye = circle(d: 9.4 mm, center: [9 mm, -0.6 mm])
+    teeth = repeat(polygon([[-tooth / 2, 4 mm], [tooth / 2, 4 mm], [tooth / 2, 5 mm], [0, 5 mm + tooth / 2], [-tooth / 2, 5 mm]]), at: row(from: [18 mm, 0], to: [18 mm + 19 * tooth, 0], count: 20))
+    neck_slot = rect(2.4 mm, 3.2 mm, center: [wall_x - 0.4 mm, grip_z])
+    head_slot = rect(1.8 mm, 5.2 mm, center: [wall_x - 2.1 mm, grip_z])
+    cord = circle(d: 4.4 mm, center: [9 mm, -0.6 mm])
+    all = plate + jaw + corner_web + eye + teeth - neck_slot - head_slot - cord
+  }
+  body = extrude(side_view, width, both: true)
+  // Slot for the stud of the sliding jaw
+  sketch slot_plan on xy { slot = slot(from: [22.8 mm, 0], to: [40.5 mm, 0], width: 3.8 mm) }
+  stud_slot = cut(slot_plan)
+  // Heat-set inserts for the four socket screws
+  inserts = hole(body.bottom, at: grid(center: [ball_x, 0], count: [2, 2], step: [socket.screw_step, socket.screw_step]), d: 4 mm)
+
+  frame seat = place(origin: [ball_x, 0, 0], z: [0, 0, -1], x: [0, -1, 0])
+  frame rail = place(origin: [34.8 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pad_seat = place(origin: [wall_x, 0, grip_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame phone_spot = place(origin: [-1.2 mm, 0, grip_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(body.back, at: [0, 0])
+}

@@ -1,0 +1,47 @@
+partdown 3
+assembly "Phone recorder mount" {
+  // rough: typical rake of a small hatchback, not measured in the car
+  param rake = 30 deg in 20..40 deg "Windscreen, from level"
+  param aim = 8 deg in -22..20 deg "Tilt of the ball"
+  use glass = part("glass.part")
+  use base = part("base.part")
+  use cups = part("cup.part", copies: 2)
+  use wedges = part("wedge.part", copies: 2)
+  use neck = part("neck.part")
+  use nut = part("nut.part")
+  use socket = part("socket.part")
+  use holder = part("holder.part")
+  use jaw = part("jaw.part")
+  use pads = part("pad.part", copies: 2)
+  use knob = part("knob.part")
+  use phone = part("phone.part")
+  use plate_screws = part("screw.part", copies: 4)
+  use neck_screw = part("screw.part", length: 20 mm)
+  use stud = part("screw.part", length: 20 mm)
+
+  // The driver sits toward -Y and the road is toward +Y
+  frame windscreen = place(origin: [0, 0, 150 mm], z: [0, 0 - sin(rake), 0 - cos(rake)], x: [0, 0 - cos(rake), sin(rake)])
+  joint pane = fixed(windscreen, glass.inside, same_way: true)
+  joint base_on_glass = fixed(glass.inside, base.glass, same_way: true)
+  joint cup_low = fixed(base.cup_a, cups[0].seat)
+  joint cup_high = fixed(base.cup_b, cups[1].seat)
+  joint wedge_low = fixed(base.wedge_a, wedges[0].seat, same_way: true)
+  joint wedge_high = fixed(base.wedge_b, wedges[1].seat, same_way: true)
+  joint neck_in = fixed(base.neck_mouth, neck.foot)
+  joint tilt = revolute(neck.tilt, socket.tilt, same_way: true, limit: -22..20 deg, at: aim)
+  joint nut_on = fixed(socket.middle, nut.middle, same_way: true)
+  joint plate = fixed(socket.holder, holder.seat)
+  joint slide = prismatic(holder.rail, jaw.slide, same_way: true, limit: 0..16 mm, at: 4.8 mm)
+  joint pad_top = fixed(holder.pad_seat, pads[0].seat)
+  joint pad_low = fixed(jaw.pad_seat, pads[1].seat)
+  joint knob_on = fixed(jaw.knob, knob.face)
+  joint phone_in = fixed(holder.phone_spot, phone.middle)
+  joint plate_bolts = fixed(socket.screw_seats, plate_screws.seat)
+  joint stud_in = fixed(jaw.stud, stud.seat)
+  joint cross = fixed(base.screw_seat, neck_screw.seat)
+  fit bolts = threaded(plate_screws, holder)
+  fit stud_a = threaded(stud, jaw)
+  fit stud_b = threaded(stud, knob)
+  fit cross_b = threaded(neck_screw, base)
+  fit nut_thread = threaded(nut, socket, pitch: 3 mm)
+}

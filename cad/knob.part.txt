@@ -1,0 +1,17 @@
+partdown 3
+part "Jaw knob" {
+  material "PETG"
+  color "#f07321"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "ASA"
+  param size = 17 mm in 14..20 mm "Across the lobes"
+  // Lobed grip
+  sketch plan on xy { grip = round(circle(d: size - 4 mm) + spin(circle(d: 6 mm, center: [size / 2 - 3 mm, 0]), count: 6), 0.6 mm) }
+  body = extrude(plan, 10 mm)
+  soft = chamfer(edges(body.top, body.sides), 0.8 mm)
+  // The heat-set insert goes in from the top, so the pull seats it deeper
+  screw_way = hole(body.bottom, at: [0, 0], d: 3.4 mm)
+  insert = hole(body.top, at: [0, 0], d: 4 mm, depth: 7.4 mm)
+  frame face = place(body.bottom, at: [0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}
